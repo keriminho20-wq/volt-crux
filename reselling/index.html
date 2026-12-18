@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vintedsupplierz – Sneaker Catalog</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --border: #c9c9d1;
+      --control-border: #52525b;
+      --text: #111114;
+      --muted: #4a4a52;
+      --error: #b91c1c;
+      --success: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    .card:focus-visible {
+      outline: 3px solid #111114;
+      outline-offset: 2px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: #111114;
+      color: #ffffff;
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      padding: 10px 16px;
+      font-weight: 500;
+    }
+
+    /* Order Status Banner */
+    .status-banner {
+      max-width: 1240px;
+      margin: 18px auto 0;
+      padding: 16px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: #f0fdf4;
+      color: var(--success);
+      border: 2px solid #86efac;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #111114;
+      text-transform: uppercase;
+    }
+
+    .cart-btn {
+      background: #111114;
+      color: #ffffff;
+      border: 2px solid #111114;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-btn:hover {
+      background: #27272c;
+    }
+
+    .cart-badge {
+      background: #ffffff;
+      color: #111114;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1240px;
+      margin: 28px auto 0;
+      padding: 40px 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid var(--control-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 540px;
+    }
+
+    /* Controls */
+    .controls {
+      max-width: 1240px;
+      margin: 38px auto 20px;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .controls h2 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .filter-pill {
+      background: #111114;
+      color: #ffffff;
+      border: 1px solid #111114;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Product Grid */
+    .products {
+      max-width: 1240px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+      border-color: var(--control-border);
+    }
+
+    .img-box {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      height: 270px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .img-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--surface);
+      border: 1px solid var(--control-border);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: 800;
+      color: #111114;
+      background: var(--surface);
+      border: 1px solid var(--control-border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .card-arrow {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Info Boxes */
+    .trust-section {
+      max-width: 1240px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .trust-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .trust-box h4 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .trust-box p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--surface);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 860px;
+      border-radius: 22px;
+      padding: 28px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.22);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal.single-col {
+      grid-template-columns: 1fr;
+      max-width: 600px;
+      gap: 16px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--surface);
+      border: 1px solid var(--control-border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-img {
+      background: #ffffff;
+      border-radius: 16px;
+      height: 370px;
+      border: 1px solid var(--border);
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .thumb-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      border: 1px solid var(--control-border);
+      background: #ffffff;
+      padding: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .thumb-btn.active {
+      border: 3px solid #111114;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-info h2 {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      padding-right: 36px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 12px 0 14px;
+      line-height: 1.55;
+    }
+
+    .modal-facts {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-facts li {
+      margin-bottom: 4px;
+    }
+
+    .modal-facts li:last-child {
+      margin-bottom: 0;
+    }
+
+    .label-small {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .stock-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--error);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .color-options {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .color-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--control-border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .color-btn.active {
+      border-color: #111114;
+      background: #111114;
+      color: #ffffff;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid #52525b;
+    }
+
+    .sizes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .size-btn {
+      padding: 10px 0;
+      border: 1px solid var(--control-border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .size-btn.active {
+      background: #111114;
+      color: #ffffff;
+      border-color: #111114;
+    }
+
+    .size-btn.sold-out {
+      background: #ededf0;
+      color: #52525b;
+      border-color: #c9c9d1;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #111114;
+      border-radius: 10px;
+      background: #111114;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #27272c;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #111114;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #111114;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+    }
+
+    /* Cart Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 90;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      background: #ffffff;
+      z-index: 100;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.16);
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s ease;
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: var(--surface);
+      border: 1px solid var(--control-border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item-info strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .cart-item-info span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      background: #ffffff;
+      border: 1px solid var(--control-border);
+      color: var(--text);
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-num {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .remove-btn {
+      background: #ffffff;
+      border: 1px solid var(--control-border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .drawer-footer {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    /* Forms & Legal Text */
+    .legal-body {
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      line-height: 1.6;
+    }
+
+    .legal-body h3 {
+      font-size: 16px;
+      margin-top: 6px;
+    }
+
+    .legal-body p, .legal-body li {
+      color: var(--muted);
+    }
+
+    .legal-body ul {
+      padding-left: 20px;
+    }
+
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .consent-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: #111114;
+      cursor: pointer;
+    }
+
+    .inline-link {
+      background: none;
+      border: none;
+      color: #111114;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: inherit;
+    }
+
+    .form-msg {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .form-msg.error {
+      display: block;
+      background: #fef2f2;
+      color: var(--error);
+      border: 1px solid #fecaca;
+    }
+
+    /* Cookie Consent Banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 960px;
+      background: #ffffff;
+      border: 2px solid #111114;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cookie-banner.open {
+      display: flex;
+    }
+
+    .cookie-banner h3 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .cookie-banner p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .cookie-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111114;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .hero { margin: 16px; padding: 28px 22px; }
+      .hero h1 { font-size: 30px; }
+      header { padding: 14px 18px; }
+      .modal { grid-template-columns: 1fr; padding: 20px; }
+      .modal-img { height: 270px; }
+      .cookie-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    DIRECT SNEAKER SUPPLIER • DHL SHIPPING (€5.99) • DISPATCHED EVERY 24 HOURS WITH EMAIL TRACKING & PARCEL PHOTO
+  </div>
+
+  <header>
+    <div class="logo">VINTEDSUPPLIERZ</div>
+    <button class="cart-btn" onclick="toggleCart()" aria-label="Open shopping cart">
+      🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <div id="order-status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+    <section class="hero">
+      <span class="hero-tag">For Resellers</span>
+      <h1>Your Direct Sneaker Supplier.</h1>
+      <p>Built for resellers. Source popular pairs at low supplier prices so you keep strong margins.</p>
+    </section>
+
+    <section class="controls">
+      <h2>Catalog</h2>
+      <span class="filter-pill">All</span>
+    </section>
+
+    <section class="products" id="product-grid" aria-label="Sneaker catalog"></section>
+
+    <section class="trust-section" aria-label="Shipping and order verification">
+      <div class="trust-box">
+        <h4>⚡ 24h DHL Dispatch & Parcel Photo</h4>
+        <p>All orders ship via DHL (€5.99) within 24 hours. Before dispatch, we email you your live DHL tracking number along with a photo of your packed parcel clearly showing your name, shipping label, and tracking code.</p>
+      </div>
+      <div class="trust-box">
+        <h4>📦 Protective Outer Packaging</h4>
+        <p>Every pair is shipped inside a protective outer carton to help prevent dents or damage to the shoebox during DHL transit.</p>
+      </div>
+      <div class="trust-box">
+        <h4>✅ 100% Real — Verifiable Order Proof</h4>
+        <p>No empty claims and no guesswork: you receive real photo proof of your own labeled parcel before it leaves, plus end-to-end DHL tracking to verify delivery every step of the way. Transparent pricing with zero hidden fees.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="footer-links" aria-label="Legal and policy links">
+      <button class="footer-link-btn" onclick="openLegalModal('imprint')">Legal Notice (Imprint)</button>
+      <button class="footer-link-btn" onclick="openLegalModal('privacy')">Privacy Policy</button>
+      <button class="footer-link-btn" onclick="openLegalModal('terms')">Terms of Service</button>
+      <button class="footer-link-btn" onclick="openLegalModal('refund')">Refund Policy</button>
+      <button class="footer-link-btn" onclick="openLegalModal('cookies')">Cookie Policy</button>
+      <button class="footer-link-btn" onclick="openCookieSettings()">Cookie Settings</button>
+    </nav>
+    <p>© 2026 Vintedsupplierz – All rights reserved. Flat-rate DHL tracked shipping: €5.99. No hidden fees.</p>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close product details">✕</button>
+      <div class="modal-gallery">
+        <div class="modal-img" id="modal-img"></div>
+        <div class="thumbs" id="modal-thumbs"></div>
+      </div>
+      <div class="modal-info">
+        <h2 id="modal-title"></h2>
+        <span class="price" id="modal-price"></span>
+        <p class="modal-desc" id="modal-desc"></p>
+        <ul class="modal-facts" id="modal-facts"></ul>
+
+        <span class="label-small">Select color:</span>
+        <div class="color-options" id="modal-colors"></div>
+
+        <span class="label-small" id="size-label">Select size:</span>
+        <span class="stock-note" id="stock-note" style="display:none;"></span>
+        <div class="sizes" id="modal-sizes"></div>
+
+        <button class="btn-primary" onclick="addCurrentToCart()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pre-Stripe Checkout Consent Modal -->
+  <div class="modal-overlay" id="checkout-overlay" onclick="closeCheckoutOutside(event)" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal single-col">
+      <button class="modal-close" onclick="closeCheckout()" aria-label="Close checkout">✕</button>
+      <h2 id="checkout-title">Order Summary & Payment</h2>
+      <p style="font-size:14px; color:var(--muted);">On the next page (Stripe Checkout), you will enter your shipping address, email (for your parcel photo & DHL tracking), and payment method.</p>
+
+      <ul id="checkout-summary" class="modal-facts" style="margin-bottom:4px;"></ul>
+
+      <label class="consent-box">
+        <input type="checkbox" id="consent-legal" />
+        <span>
+          I agree to the <button type="button" class="inline-link" onclick="openLegalModal('terms')">Terms of Service</button> and acknowledge the <button type="button" class="inline-link" onclick="openLegalModal('privacy')">Privacy Policy</button> and <button type="button" class="inline-link" onclick="openLegalModal('refund')">Refund Policy</button>. *
+        </span>
+      </label>
+
+      <div id="checkout-msg" class="form-msg" role="alert" aria-live="polite"></div>
+
+      <button type="button" id="pay-stripe-btn" class="btn-primary" onclick="startStripeCheckout()">Pay with Stripe</button>
+    </div>
+  </div>
+
+  <!-- Legal & Cookie Settings Modal -->
+  <div class="modal-overlay" id="legal-overlay" onclick="closeLegalOutside(event)" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+    <div class="modal single-col">
+      <button class="modal-close" onclick="closeLegalModal()" aria-label="Close modal">✕</button>
+      <h2 id="legal-title">Policy</h2>
+      <div class="legal-body" id="legal-body"></div>
+      <button class="btn-primary" onclick="closeLegalModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping cart">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" onclick="toggleCart()" aria-label="Close shopping cart">✕</button>
+    </div>
+    <div class="drawer-items" id="cart-items">
+      <p style="color:#4a4a52; font-size:14px;">Your cart is currently empty.</p>
+    </div>
+    <div class="drawer-footer">
+      <div class="summary-line">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal">€0.00</span>
+      </div>
+      <div class="summary-line">
+        <span>DHL Tracked Shipping (24h dispatch):</span>
+        <span id="cart-shipping">€0.00</span>
+      </div>
+      <div class="total-row">
+        <span>Total (no hidden fees):</span>
+        <span id="cart-total">€0.00</span>
+      </div>
+      <button class="btn-primary" onclick="openCheckout()">Proceed to Checkout</button>
+      <button class="btn-secondary" onclick="toggleCart()">Continue Shopping</button>
+    </div>
+  </aside>
+
+  <!-- Cookie Consent Banner -->
+  <section class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie consent">
+    <h3>Your Privacy & Cookie Choices</h3>
+    <p>
+      We only use essential local storage needed for your shopping cart and saving your cookie preference. No third-party tracking SDKs are loaded. Read our <button type="button" class="inline-link" onclick="openLegalModal('cookies')">Cookie Policy</button> and <button type="button" class="inline-link" onclick="openLegalModal('privacy')">Privacy Policy</button>.
+    </p>
+    <div class="cookie-actions">
+      <button class="btn-secondary" onclick="saveCookieChoice('essential')">Reject Non-Essential</button>
+      <button class="btn-secondary" onclick="openCookieSettings()">Cookie Settings</button>
+      <button class="btn-primary" onclick="saveCookieChoice('all')">Accept All</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SHIPPING_FEE = 5.99;
+
+    const products = [
+      {
+        id: "af1-white",
+        name: "Nike Air Force 1 — White",
+        badge: "Low-Top",
+        price: 38.99,
+        shortSub: "White • EU 39–45",
+        desc: "Classic white low-top silhouette with a durable upper and cushioned sole designed for everyday wear.",
+        facts: [
+          "Fit: True to Size",
+          "Shipping: Dispatched within 24h via DHL (€5.99) + parcel photo"
+        ],
+        allSizes: [39, 40, 41, 42, 43, 44, 45],
+        availableSizes: [39, 40, 41, 42, 43, 44, 45],
+        stockNote: "",
+        colors: [
+          {
+            name: "White",
+            hex: "#f2f2f5",
+            images: ["af1-weiss-1", "af1-weiss-2", "af1-weiss-3", "af1-weiss-4", "af1-weiss-5"]
+          },
+          {
+            name: "Black",
+            hex: "#141416",
+            images: ["af1-schwarz-1", "af1-schwarz-2", "af1-schwarz-3", "af1-schwarz-4", "af1-schwarz-5"]
+          }
+        ]
+      },
+      {
+        id: "af1-black",
+        name: "Nike Air Force 1 — Black",
+        badge: "Low-Top",
+        price: 38.99,
+        shortSub: "Black • EU 39–45",
+        desc: "Classic triple-black low-top silhouette with a durable upper and cushioned sole designed for everyday wear.",
+        facts: [
+          "Fit: True to Size",
+          "Shipping: Dispatched within 24h via DHL (€5.99) + parcel photo"
+        ],
+        allSizes: [39, 40, 41, 42, 43, 44, 45],
+        availableSizes: [39, 40, 41, 42, 43, 44, 45],
+        stockNote: "",
+        colors: [
+          {
+            name: "Black",
+            hex: "#141416",
+            images: ["af1-schwarz-1", "af1-schwarz-2", "af1-schwarz-3", "af1-schwarz-4", "af1-schwarz-5"]
+          },
+          {
+            name: "White",
+            hex: "#f2f2f5",
+            images: ["af1-weiss-1", "af1-weiss-2", "af1-weiss-3", "af1-weiss-4", "af1-weiss-5"]
+          }
+        ]
+      },
+      {
+        id: "asics-nyc",
+        name: "ASICS GEL-NYC",
+        badge: "Runner",
+        price: 44.99,
+        shortSub: "White, Black & Blue • EU 39–45",
+        desc: "Retro-inspired runner featuring lightweight mesh construction and GEL midsole cushioning.",
+        facts: [
+          "Fit: Lightweight & cushioned",
+          "Shipping: Dispatched within 24h via DHL (€5.99) + parcel photo"
+        ],
+        allSizes: [39, 40, 41, 42, 43, 44, 45],
+        availableSizes: [39, 40, 41, 42, 43, 44, 45],
+        stockNote: "",
+        colors: [
+          { name: "White", hex: "#f2f2f5", images: ["asics-weiss-1", "asics-weiss-2", "asics-weiss-3", "asics-weiss-4", "asics-weiss-5"] },
+          { name: "Black", hex: "#141416", images: ["asics-schwarz-1", "asics-schwarz-2", "asics-schwarz-3", "asics-schwarz-4", "asics-schwarz-5"] },
+          { name: "Blue", hex: "#1d5fd6", images: ["asics-blau-1", "asics-blau-2", "asics-blau-3", "asics-blau-4", "asics-blau-5"] }
+        ]
+      },
+      {
+        id: "p6000",
+        name: "Nike P-6000",
+        badge: "Mesh Runner",
+        price: 44.99,
+        shortSub: "Black • Only EU 44.5 (All others sold out)",
+        desc: "2000s-inspired running design built with breathable mesh panels and structured overlays.",
+        facts: [
+          "Fit: True to Size",
+          "Stock: Only EU 44.5 left — all other sizes are sold out",
+          "Shipping: Dispatched within 24h via DHL (€5.99) + parcel photo"
+        ],
+        allSizes: [39, 40, 41, 42, 43, 44, 44.5, 45],
+        availableSizes: [44.5],
+        stockNote: "Only EU 44.5 available — all other sizes are sold out.",
+        colors: [
+          { name: "Black", hex: "#141416", images: ["p6000-schwarz-1", "p6000-schwarz-2", "p6000-schwarz-3", "p6000-schwarz-4", "p6000-schwarz-5"] }
+        ]
+      },
+      {
+        id: "tn",
+        name: "Nike Air Max Plus (TN)",
+        badge: "Air Cushion",
+        price: 38.99,
+        shortSub: "Black • Only EU 44.5 (All others sold out)",
+        desc: "Structured cage upper paired with Tuned Air sole units for responsive underfoot support.",
+        facts: [
+          "Fit: Slightly snug fit",
+          "Stock: Only EU 44.5 left — all other sizes are sold out",
+          "Shipping: Dispatched within 24h via DHL (€5.99) + parcel photo"
+        ],
+        allSizes: [39, 40, 41, 42, 43, 44, 44.5, 45],
+        availableSizes: [44.5],
+        stockNote: "Only EU 44.5 available — all other sizes are sold out.",
+        colors: [
+          { name: "Black", hex: "#141416", images: ["tn-schwarz-1", "tn-schwarz-2", "tn-schwarz-3", "tn-schwarz-4", "tn-schwarz-5"] }
+        ]
+      }
+    ];
+
+    const legalDocs = {
+      imprint: {
+        title: "Legal Notice / Imprint (Template)",
+        html: `
+          <p><strong>Business Name:</strong> [Your Business Name]</p>
+          <p><strong>Owner:</strong> [Your Full Legal Name]</p>
+          <p><strong>Address:</strong> [Street & Number], [Postal Code & City], Germany</p>
+          <p><strong>Contact Email:</strong> [contact@yourdomain.com]</p>
+        `
+      },
+      privacy: {
+        title: "Privacy Policy (Template)",
+        html: `
+          <p><strong>Controller:</strong> [Your Legal Business Name], [Street & Number], [Postal Code & City], Germany. Contact: [contact@yourdomain.com].</p>
+          <h3>1. Data Minimization & Payment Processing (Stripe)</h3>
+          <p>We only collect the personal data strictly necessary to process your payment via Stripe, ship via DHL, and email your parcel photo and DHL tracking number: full name, email address, and shipping address. Payment card details are processed directly by Stripe.</p>
+          <h3>2. Shipping Partner (DHL)</h3>
+          <p>Your name and shipping address are shared with DHL solely for parcel delivery and tracking notification.</p>
+          <h3>3. Third-Party SDKs</h3>
+          <p>This storefront loads zero third-party advertising or analytics tracking SDKs.</p>
+          <h3>4. Storage & Your Rights (GDPR)</h3>
+          <p>Order details are retained only as long as required to fulfill your order and meet statutory retention laws. You may request access, correction, or deletion anytime via [contact@yourdomain.com].</p>
+        `
+      },
+      terms: {
+        title: "Terms of Service (Template)",
+        html: `
+          <p><strong>Seller:</strong> [Your Legal Business Name], [Business Address].</p>
+          <h3>1. Scope & Orders</h3>
+          <p>These Terms govern all purchases made through Vintedsupplierz.</p>
+          <h3>2. Transparent Pricing & DHL Shipping</h3>
+          <p>All product prices are shown upfront. Flat-rate DHL tracked shipping (€${SHIPPING_FEE.toFixed(2)}) is clearly itemized in your cart and checkout summary before you confirm—no hidden fees apply.</p>
+          <h3>3. 24-Hour Dispatch, Parcel Photo & Tracking</h3>
+          <p>Every order is dispatched via DHL within 24 hours. Before dispatch, a photo of your labeled parcel and your DHL tracking number are sent directly to your email address.</p>
+        `
+      },
+      refund: {
+        title: "Refund & Return Policy (Template)",
+        html: `
+          <h3>1. Statutory Withdrawal / Returns</h3>
+          <p>[Specify your return window here — note: for EU/EEA consumers, a statutory 14-day right of withdrawal generally applies to online purchases unless a legal exception applies.]</p>
+          <h3>2. Condition of Returned Items</h3>
+          <p>Returned footwear must be unworn, in original condition, and include the original shoebox inside protective outer packaging.</p>
+          <h3>3. Damaged or Incorrect Items</h3>
+          <p>If your DHL parcel arrives damaged or incorrect, contact [contact@yourdomain.com] with your order number and photos for a replacement or full refund.</p>
+          <h3>4. Refund Processing</h3>
+          <p>Approved refunds are issued back to your original payment method via Stripe within [5–10 business days] after inspection.</p>
+        `
+      },
+      cookies: {
+        title: "Cookie Policy",
+        html: `
+          <h3>1. Essential Storage Only</h3>
+          <p>We use essential browser storage (<code>localStorage</code>) solely to keep items in your shopping cart and remember your cookie consent selection.</p>
+          <h3>2. No Tracking or Advertising Cookies</h3>
+          <p>We do not use third-party advertising, profiling, or analytics cookies.</p>
+          <h3>3. Managing Preferences</h3>
+          <p>You can update or withdraw your cookie preferences anytime using "Cookie Settings" in the footer.</p>
+        `
+      }
+    };
+
+    let activeProduct = null;
+    let activeColor = null;
+    let activeImageIdx = 0;
+    let activeSize = null;
+    let cart = [];
+
+    try {
+      const savedCart = localStorage.getItem("vintedsupplierz_cart");
+      if (savedCart) cart = JSON.parse(savedCart);
+    } catch (e) {
+      cart = [];
+    }
+
+    function saveCart() {
+      localStorage.setItem("vintedsupplierz_cart", JSON.stringify(cart));
+    }
+
+    function formatPrice(num) {
+      return "€" + num.toFixed(2);
+    }
+
+    function sneakerSVG(hex) {
+      const stroke = hex === "#f2f2f5" ? "#52525b" : "#000000";
+      const sole = hex === "#f2f2f5" ? "#d4d4dc" : "#27272c";
+      return `
+        <svg aria-hidden="true" width="210" height="120" viewBox="0 0 200 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 78 C20 55, 36 42, 56 44 L88 26 C98 20, 110 24, 120 38 L156 54 C174 58, 184 68, 182 82 L22 82 Z" fill="${hex}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M18 82 L184 82 C186 92, 178 98, 166 98 L30 98 C20 98, 16 90, 18 82 Z" fill="#ffffff" stroke="${sole}" stroke-width="3"/>
+          <path d="M68 42 L84 54 M78 36 L94 48 M88 30 L104 42" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span style="font-size:12px; color:#4a4a52; margin-top:6px; font-weight:600;">Photo coming soon</span>
+      `;
+    }
+
+    function mountSmartImage(container, baseName, altText, hex, isThumb) {
+      const exts = ["jpg", "png", "jpeg", "webp", "avif"];
+      let idx = 0;
+      const img = document.createElement("img");
+      img.alt = altText;
+
+      img.onerror = () => {
+        idx++;
+        if (idx < exts.length) {
+          img.src = `${baseName}.${exts[idx]}`;
+        } else if (isThumb) {
+          container.style.display = "none";
+        } else {
+          container.innerHTML = sneakerSVG(hex);
+        }
+      };
+
+      container.innerHTML = "";
+      container.appendChild(img);
+      img.src = `${baseName}.${exts[0]}`;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = products.map(p => `
+        <div class="card" role="button" tabindex="0" onclick="openModal('${p.id}')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${p.id}')}"
+          aria-label="View details for ${p.name}">
+          <div class="img-box">
+            <span class="badge">${p.badge}</span>
+            <div class="img-wrap" id="grid-img-${p.id}"></div>
+          </div>
+          <h3>${p.name}</h3>
+          <div class="card-sub">${p.shortSub}</div>
+          <div class="card-bottom">
+            <span class="price">${formatPrice(p.price)}</span>
+            <span class="card-arrow">Details →</span>
+          </div>
+        </div>
+      `).join("");
+
+      products.forEach(p => {
+        const firstColor = p.colors[0];
+        const firstImg = firstColor.images[0];
+        const container = document.getElementById(`grid-img-${p.id}`);
+        mountSmartImage(container, firstImg, `${p.name} in ${firstColor.name} colorway`, firstColor.hex, false);
+      });
+    }
+
+    function openModal(productId) {
+      activeProduct = products.find(p => p.id === productId);
+      activeColor = activeProduct.colors[0];
+      activeImageIdx = 0;
+      activeSize = null;
+      renderModalContent();
+      document.getElementById("modal-overlay").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-overlay").classList.remove("open");
+    }
+
+    function closeModalOutside(e) {
+      if (e.target.id === "modal-overlay") closeModal();
+    }
+
+    function renderModalContent() {
+      const currentBase = activeColor.images[activeImageIdx] || activeColor.images[0];
+      const modalImgBox = document.getElementById("modal-img");
+      modalImgBox.innerHTML = `<div class="img-wrap" id="modal-main-wrap"></div>`;
+      mountSmartImage(
+        document.getElementById("modal-main-wrap"),
+        currentBase,
+        `${activeProduct.name} in ${activeColor.name} - View ${activeImageIdx + 1}`,
+        activeColor.hex,
+        false
+      );
+
+      const thumbsEl = document.getElementById("modal-thumbs");
+      thumbsEl.innerHTML = activeColor.images.map((_, idx) => `
+        <button type="button" class="thumb-btn ${idx === activeImageIdx ? 'active' : ''}"
+          id="thumb-btn-${idx}" onclick="pickImage(${idx})" aria-label="Show photo ${idx + 1}">
+        </button>
+      `).join("");
+
+      activeColor.images.forEach((imgBase, idx) => {
+        const thumbBtn = document.getElementById(`thumb-btn-${idx}`);
+        mountSmartImage(
+          thumbBtn,
+          imgBase,
+          `${activeProduct.name} in ${activeColor.name} thumbnail ${idx + 1}`,
+          activeColor.hex,
+          true
+        );
+      });
+
+      document.getElementById("modal-title").innerText = activeProduct.name;
+      document.getElementById("modal-price").innerText = formatPrice(activeProduct.price);
+      document.getElementById("modal-desc").innerText = activeProduct.desc;
+      document.getElementById("modal-facts").innerHTML = activeProduct.facts
+        .map(f => `<li>• ${f}</li>`).join("");
+
+      document.getElementById("modal-colors").innerHTML = activeProduct.colors.map((c, idx) => `
+        <button type="button" class="color-btn ${activeColor.name === c.name ? 'active' : ''}"
+          onclick="pickColor(${idx})">
+          <span class="dot" style="background:${c.hex};"></span>
+          ${c.name}
+        </button>
+      `).join("");
+
+      const stockNoteEl = document.getElementById("stock-note");
+      if (activeProduct.stockNote) {
+        stockNoteEl.innerText = activeProduct.stockNote;
+        stockNoteEl.style.display = "block";
+      } else {
+        stockNoteEl.style.display = "none";
+      }
+
+      document.getElementById("modal-sizes").innerHTML = activeProduct.allSizes.map(s => {
+        const isAvailable = activeProduct.availableSizes.includes(s);
+        if (!isAvailable) {
+          return `
+            <button type="button" class="size-btn sold-out" disabled
+              title="Sold out" aria-label="Size EU ${s} - Sold out">${s}</button>
+          `;
+        }
+        return `
+          <button type="button" class="size-btn ${activeSize === s ? 'active' : ''}"
+            onclick="pickSize(${s})" aria-label="Select size EU ${s}">${s}</button>
+        `;
+      }).join("");
+    }
+
+    function pickColor(index) {
+      activeColor = activeProduct.colors[index];
+      activeImageIdx = 0;
+      renderModalContent();
+    }
+
+    function pickImage(index) {
+      activeImageIdx = index;
+      renderModalContent();
+    }
+
+    function pickSize(size) {
+      activeSize = size;
+      renderModalContent();
+    }
+
+    function addCurrentToCart() {
+      if (!activeSize) {
+        showToast("Please select an available size first.");
+        return;
+      }
+
+      const existing = cart.find(
+        item => item.id === activeProduct.id && item.color === activeColor.name && item.size === activeSize
+      );
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: activeProduct.id,
+          name: activeProduct.name,
+          color: activeColor.name,
+          size: activeSize,
+          price: activeProduct.price,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+      closeModal();
+      showToast(`${activeProduct.name} (${activeColor.name}, EU ${activeSize}) added to cart.`);
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCartUI();
+    }
+
+    function getCartTotals() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = count > 0 ? SHIPPING_FEE : 0;
+      return { count, subtotal, shipping, total: subtotal + shipping };
+    }
+
+    function updateCartUI() {
+      const { count, subtotal, shipping, total } = getCartTotals();
+      document.getElementById("cart-count").innerText = count;
+      document.getElementById("cart-subtotal").innerText = formatPrice(subtotal);
+      document.getElementById("cart-shipping").innerText = formatPrice(shipping);
+      document.getElementById("cart-total").innerText = formatPrice(total);
+
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color:#4a4a52; font-size:14px;">Your cart is currently empty.</p>';
+        return;
+      }
+
+      container.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <strong>${item.name}</strong>
+            <span>${item.color} • EU ${item.size} • ${formatPrice(item.price)}</span>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="changeQty(${i}, -1)" aria-label="Decrease quantity">-</button>
+            <span class="qty-num">${item.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty(${i}, 1)" aria-label="Increase quantity">+</button>
+            <button type="button" class="remove-btn" onclick="removeFromCart(${i})" aria-label="Remove ${item.name} from cart">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart() {
+      document.getElementById("drawer").classList.toggle("open");
+      document.getElementById("overlay").classList.toggle("open");
+    }
+
+    function openCheckout() {
+      if (cart.length === 0) {
+        showToast("Your cart is empty. Add a sneaker first.");
+        return;
+      }
+      toggleCart();
+      const { count, subtotal, shipping, total } = getCartTotals();
+      const lines = cart.map(item => `<li>• ${item.qty}x ${item.name} (${item.color}, EU ${item.size}) — ${formatPrice(item.price * item.qty)}</li>`).join("");
+      document.getElementById("checkout-summary").innerHTML = `
+        ${lines}
+        <li style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);"><strong>Subtotal (${count}):</strong> ${formatPrice(subtotal)}</li>
+        <li><strong>DHL Tracked Shipping (24h dispatch):</strong> ${formatPrice(shipping)}</li>
+        <li><strong>Total (No Hidden Fees):</strong> ${formatPrice(total)}</li>
+      `;
+      document.getElementById("checkout-msg").className = "form-msg";
+      document.getElementById("checkout-msg").innerText = "";
+      document.getElementById("checkout-overlay").classList.add("open");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkout-overlay").classList.remove("open");
+    }
+
+    function closeCheckoutOutside(e) {
+      if (e.target.id === "checkout-overlay") closeCheckout();
+    }
+
+    async function startStripeCheckout() {
+      const msgEl = document.getElementById("checkout-msg");
+      const btn = document.getElementById("pay-stripe-btn");
+      const legalConsent = document.getElementById("consent-legal").checked;
+
+      if (!legalConsent) {
+        msgEl.className = "form-msg error";
+        msgEl.innerText = "Please acknowledge the Terms of Service, Privacy Policy, and Refund Policy to continue.";
+        return;
+      }
+
+      msgEl.className = "form-msg";
+      msgEl.innerText = "";
+      btn.disabled = true;
+      btn.innerText = "Redirecting to Stripe...";
+
+      try {
+        const res = await fetch("/.netlify/functions/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            items: cart.map(item => ({
+              id: item.id,
+              color: item.color,
+              size: item.size,
+              qty: item.qty
+            }))
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.url) {
+          throw new Error(data.error || "Could not start Stripe checkout.");
+        }
+
+        window.location.href = data.url;
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerText = "Pay with Stripe";
+        msgEl.className = "form-msg error";
+        msgEl.innerText = window.location.protocol === "file:"
+          ? "Stripe Checkout only runs once deployed on Vercel (cannot run directly from local file://)."
+          : `Error: ${err.message}`;
+      }
+    }
+
+    function handleReturnFromStripe() {
+      const params = new URLSearchParams(window.location.search);
+      const banner = document.getElementById("order-status-banner");
+      if (params.get("success") === "true") {
+        cart = [];
+        saveCart();
+        updateCartUI();
+        banner.className = "status-banner success";
+        banner.innerText = "✓ Payment successful! Your order is confirmed — we will email your parcel photo and DHL tracking number within 24 hours.";
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } else if (params.get("canceled") === "true") {
+        showToast("Payment canceled — your cart items are still saved.");
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    }
+
+    /* Legal & Cookie Modals */
+    function openLegalModal(key) {
+      const doc = legalDocs[key];
+      document.getElementById("legal-title").innerText = doc.title;
+      document.getElementById("legal-body").innerHTML = doc.html;
+      document.getElementById("legal-overlay").classList.add("open");
+    }
+
+    function closeLegalModal() {
+      document.getElementById("legal-overlay").classList.remove("open");
+    }
+
+    function closeLegalOutside(e) {
+      if (e.target.id === "legal-overlay") closeLegalModal();
+    }
+
+    function initCookieBanner() {
+      const saved = localStorage.getItem("vintedsupplierz_cookie_choice");
+      if (!saved) {
+        document.getElementById("cookie-banner").classList.add("open");
+      }
+    }
+
+    function saveCookieChoice(choice) {
+      localStorage.setItem("vintedsupplierz_cookie_choice", choice);
+      document.getElementById("cookie-banner").classList.remove("open");
+      closeLegalModal();
+      showToast(choice === "all" ? "Cookie preferences saved (All accepted)." : "Cookie preferences saved (Essential only).");
+    }
+
+    function openCookieSettings() {
+      const saved = localStorage.getItem("vintedsupplierz_cookie_choice") || "essential";
+      document.getElementById("legal-title").innerText = "Cookie Settings";
+      document.getElementById("legal-body").innerHTML = `
+        <p>Manage your preferences below. Optional categories remain off unless you explicitly enable them.</p>
+        <label class="consent-box">
+          <input type="checkbox" checked disabled />
+          <span><strong>Essential Storage (Always Active):</strong> Needed for cart items and saving your consent choice.</span>
+        </label>
+        <label class="consent-box">
+          <input type="checkbox" id="opt-analytics" ${saved === "all" ? "checked" : ""} />
+          <span><strong>Optional Analytics (Currently Disabled):</strong> No third-party analytics SDKs are loaded on this site.</span>
+        </label>
+        <div style="display:flex; gap:10px; margin-top:8px;">
+          <button type="button" class="btn-secondary" onclick="saveCookieChoice('essential')">Save Essential Only</button>
+          <button type="button" class="btn-primary" onclick="saveSettingsChoice()">Save Preferences</button>
+        </div>
+      `;
+      document.getElementById("legal-overlay").classList.add("open");
+    }
+
+    function saveSettingsChoice() {
+      const opt = document.getElementById("opt-analytics").checked;
+      saveCookieChoice(opt ? "all" : "essential");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.innerText = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+        closeCheckout();
+        closeLegalModal();
+        document.getElementById("drawer").classList.remove("open");
+        document.getElementById("overlay").classList.remove("open");
+      }
+    });
+
+    renderGrid();
+    updateCartUI();
+    initCookieBanner();
+    handleReturnFromStripe();
+  </script>
+</body>
+</html>
